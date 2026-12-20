@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What I check before I call something shipped — attridevv</title>
+<meta name="description" content="The short list every product goes through before it gets a link. Most of it came from things that broke.">
+<meta property="og:title" content="What I check before I call something shipped">
+<meta property="og:description" content="The short list every product goes through before it gets a link. Most of it came from things that broke.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="top scrolled">
+  <div class="wrap">
+    <a class="brand" href="/"><i></i>attridevv</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#services">Services</a>
+      <a href="/writing/" aria-current="page">Writing</a>
+      <a class="btn sm solid" href="/#contact">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<article class="post">
+  <a class="back" href="/writing/">← All writing</a>
+  <header>
+    <span class="label">Process</span>
+    <h1>What I check before I call something shipped</h1>
+    <p class="dek">"It works on my laptop" isn't shipped. Here's the short list every product goes through before anyone gets a link, and the mistake behind each item.</p>
+    <div class="meta"><span class="label">Dec 2026</span><span class="label">5 min read</span></div>
+  </header>
+
+  <div class="prose">
+    <p>I've launched eight products. Most of this list exists because something went wrong once, and I'd rather it went wrong for me than for a client's users.</p>
+
+    <h2>1. It works on a cheap phone, not just my screen</h2>
+    <p>Every page gets checked at 390 pixels wide, the width of a common phone, as well as on a desktop. The test I care about most is boring: nothing should scroll sideways. One wide table or long word can push the whole page off the screen, and on a phone that makes a product feel broken even when everything else is fine.</p>
+
+    <h2>2. Zero errors in the console</h2>
+    <p>An automated browser opens every screen, clicks the main buttons, and fails the check if a single error shows up in the developer console. Users never open that console, but errors there are early warnings: a missing file today is a blank screen next week.</p>
+
+    <h2>3. It survives the things it depends on</h2>
+    <p>One of my apps, a calorie tracker, crashed outright one day. The code hadn't changed: the hosted database it relied on had been deleted on the provider's side. The fix took an afternoon. The lesson stuck:</p>
+    <ul>
+      <li>Every app with a database now has a <b>health check</b>, a small page that says whether the database is reachable, so a problem shows up in seconds instead of in a user's complaint.</li>
+      <li>Features that depend on outside services, like AI, switch off cleanly when the service isn't there. The rest of the app keeps working.</li>
+      <li>One failure shouldn't take down everything. If one month of data won't load, show the other eleven.</li>
+    </ul>
+
+    <h2>4. Returning visitors get the new version</h2>
+    <p>I once shipped an update to a focus timer, and people who had visited before kept seeing a broken mix of the old and new versions: their browser had cached some files and not others. I fixed it by putting the whole app into a single file, so it's always all old or all new, never half of each. Whatever the method, I now check every release from a browser that has seen the previous one.</p>
+
+    <h2>5. It tells the truth</h2>
+    <p>If a demo has a feature switched off, say an AI tutor that needs a paid API key, the page says so plainly. Showing a screenshot of a feature that isn't running is the fastest way to lose someone's trust. The same goes for numbers: if a stat on a page says "6 live", there are six things you can click and use.</p>
+
+    <h2>6. It's kind to people who need it to be</h2>
+    <p>Animations switch off for anyone whose device asks for reduced motion. Buttons can be reached with a keyboard and show where focus is. Text stays readable in both light and dark mode. None of this is hard, and it's much easier to build in from the start than to bolt on later.</p>
+
+    <h2>7. The handover is part of the product</h2>
+    <p>A project isn't finished when it's live. It's finished when the client owns it: the code in their account, the domain in their name, the passwords and keys set by them, and a short note on how to change the things they'll want to change. If I disappeared tomorrow, the product should carry on without me.</p>
+
+    <hr>
+    <p>None of this is glamorous. It's the difference between a project that looks finished in a demo and one that keeps working after the launch post is forgotten.</p>
+  </div>
+
+  <aside class="cta-box">
+    <h2>Want it built this way?</h2>
+    <p>Every project I take on goes through this list before you get the link.</p>
+    <a class="btn solid" href="/#contact">Start a project</a>
+  </aside>
+</article>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 attridevv · Designed and built by hand.</span>
+    <nav><a href="/#work">Work</a><a href="/writing/">Writing</a><a href="/#contact">Contact</a></nav>
+  </div>
+</footer>
+</body>
+</html>

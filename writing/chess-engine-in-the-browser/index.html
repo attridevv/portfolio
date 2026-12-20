@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Running a chess engine in the browser, for free — attridevv</title>
+<meta name="description" content="How Post-Mortem reviews thousands of chess games with no server, and why your next tool might not need one either.">
+<meta property="og:title" content="Running a chess engine in the browser, for free">
+<meta property="og:description" content="How Post-Mortem reviews thousands of chess games with no server, and why your next tool might not need one either.">
+<meta property="og:image" content="https://attridevv.com/assets/work/post-mortem.jpg">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="top scrolled">
+  <div class="wrap">
+    <a class="brand" href="/"><i></i>attridevv</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#services">Services</a>
+      <a href="/writing/" aria-current="page">Writing</a>
+      <a class="btn sm solid" href="/#contact">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<article class="post">
+  <a class="back" href="/writing/">← All writing</a>
+  <header>
+    <span class="label">Case study · Post-Mortem</span>
+    <h1>Running a chess engine in the browser, for free</h1>
+    <p class="dek">A chess game review normally means a server crunching positions for you. Post-Mortem does it on your own device, and the hosting bill is zero.</p>
+    <div class="meta"><span class="label">Dec 2026</span><span class="label">6 min read</span></div>
+  </header>
+
+  <div class="prose">
+    <p>Post-Mortem is a free game review tool. You type a chess.com username, it pulls your recent games, and for any game it tells you where you were accurate, where you blundered, what the best move was and, in plain words, why. That's the kind of feature chess sites put behind a subscription, because analysing a game is real computing work.</p>
+    <p>I wanted it to cost nothing to run, no matter how many people used it. So there's no server at all.</p>
+
+    <figure>
+      <img src="/assets/work/post-mortem.jpg" alt="Post-Mortem's game review screen with an evaluation bar, board and move list" loading="lazy">
+      <figcaption>Every number on this screen was worked out in the visitor's browser.</figcaption>
+    </figure>
+
+    <h2>The engine lives in the page</h2>
+    <p>Stockfish, the strongest open-source chess engine, is written in C++. It has also been compiled to WebAssembly, which lets a browser run it at close to native speed. Post-Mortem ships that build as a plain file next to the HTML. When you open a game, your browser starts the engine in a <code>Web Worker</code>, a background thread, so the board stays smooth while it thinks.</p>
+    <p>For each position the engine looks at the two best moves, not just one. The gap between them is what makes a review useful: if the best move was much better than the second best, the position was critical, and missing it was a real mistake. If the top moves were nearly equal, you had choices and didn't lose much.</p>
+
+    <h3>One catch: threads</h3>
+    <p>The fastest Stockfish builds use several CPU threads at once. In a browser that needs a feature called <code>SharedArrayBuffer</code>, which only switches on when the server sends two special security headers. GitHub Pages, where Post-Mortem is hosted for free, doesn't let you set those headers.</p>
+    <p>So I use the single-threaded "lite" build. It's slower per position, and that drove the rest of the design: three depth settings (quick, standard, deep) so people choose speed or precision, and every finished analysis saved in the browser so no position ever gets analysed twice.</p>
+
+    <h2>Is it actually accurate?</h2>
+    <p>A free tool is worthless if the numbers are wrong. Chess.com publishes its own accuracy score for many games, so I ran the same game through both and compared.</p>
+    <div class="table">
+      <table>
+        <thead><tr><th>Side</th><th>Post-Mortem</th><th>chess.com</th></tr></thead>
+        <tbody><tr><td>Black</td><td>84.1</td><td>83.5</td></tr><tr><td>White</td><td>81.8</td><td>75.4</td></tr></tbody>
+      </table>
+    </div>
+    <p>Black lands within a point. White comes out more generous, because the formulas and engine depth differ. Close enough that a player's story of the game stays the same, which is what a review is for.</p>
+
+    <h2>Data without a backend</h2>
+    <p>Games come straight from chess.com's public API, from the browser. Past months never change, so they're cached forever; only the current month is fetched again. Big accounts are capped at the last twelve months so the first load stays quick and fits in the browser's storage.</p>
+    <p>While writing this I found a bug worth sharing. For one well-known player, chess.com returned an error for a single month out of twelve, and that one failure stopped the whole history from loading. Now a broken month gets skipped and everything else shows. A failure in one place shouldn't take the whole thing down.</p>
+
+    <h2>What this means if you're building something</h2>
+    <p>Many tools people assume need a server, an account system and a monthly bill don't. If the heavy work can run on the user's device, you get:</p>
+    <ul>
+      <li><b>No running costs.</b> A static host serves files for free, and a thousand users cost the same as one.</li>
+      <li><b>Privacy for free.</b> The data never leaves the user's device, because there's nowhere for it to go.</li>
+      <li><b>Nothing to keep alive.</b> No database to back up, no server to patch at 2 a.m.</li>
+    </ul>
+    <p>It isn't right for everything. Anything shared between users, or that needs secret keys, still needs a server. But it's worth asking early, because the answer changes the budget.</p>
+
+    <blockquote>The cheapest server is the one you never had to run.</blockquote>
+
+    <p><a href="https://attridevv.github.io/post-mortem/" target="_blank" rel="noopener">Try Post-Mortem with your own chess.com account ↗</a></p>
+  </div>
+
+  <aside class="cta-box">
+    <h2>Need a tool like this?</h2>
+    <p>Calculators, analysers, planners: if it can run in the browser, I can build it so it costs you almost nothing to host.</p>
+    <a class="btn solid" href="/#contact">Start a project</a>
+  </aside>
+</article>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 attridevv · Designed and built by hand.</span>
+    <nav><a href="/#work">Work</a><a href="/writing/">Writing</a><a href="/#contact">Contact</a></nav>
+  </div>
+</footer>
+</body>
+</html>

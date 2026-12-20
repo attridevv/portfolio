@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writing — attridevv</title>
+<meta name="description" content="Notes from building real products: what worked, what broke, and what it cost.">
+<meta property="og:title" content="Writing — attridevv">
+<meta property="og:description" content="Notes from building real products: what worked, what broke, and what it cost.">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.intro{padding:96px 0 48px}
+.intro h1{font:400 clamp(56px,9vw,120px)/.92 var(--serif);letter-spacing:-.035em;margin-top:22px}
+.intro h1 em{font-style:italic;color:var(--accent)}
+.intro p{color:var(--ink-2);font-size:18px;max-width:520px;margin-top:22px}
+.list{padding-bottom:120px}
+.posts .date{font:12px var(--mono);color:var(--ink-3)}
+</style>
+</head>
+<body>
+<header class="top scrolled">
+  <div class="wrap">
+    <a class="brand" href="/"><i></i>attridevv</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#services">Services</a>
+      <a href="/writing/" aria-current="page">Writing</a>
+      <a class="btn sm solid" href="/#contact">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <span class="label">Writing</span>
+    <h1>Notes from<br>the <em>workshop.</em></h1>
+    <p>What it actually takes to design, build and ship small products: decisions, mistakes, costs and the odd trick worth stealing.</p>
+  </section>
+
+  <section class="list">
+    <ul class="posts">
+      <!-- newest first. To add a post: copy writing/_template.html into writing/<slug>/index.html and add a <li> here (and on the homepage). -->
+      <li><a href="/writing/chess-engine-in-the-browser/"><span class="date">Dec 2026 · 6 min</span><div><h3>Running a chess engine in the browser, for free</h3><p>How Post-Mortem reviews thousands of games with no server, and why your next tool might not need one either.</p></div><span class="arrow">→</span></a></li>
+      <li><a href="/writing/before-i-call-it-shipped/"><span class="date">Dec 2026 · 5 min</span><div><h3>What I check before I call something shipped</h3><p>The short list every product goes through before it gets a link. Most of it came from things that broke.</p></div><span class="arrow">→</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 attridevv · Designed and built by hand.</span>
+    <nav><a href="/#work">Work</a><a href="/writing/">Writing</a><a href="/#contact">Contact</a></nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -3,416 +3,477 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dev Attri — Websites and web apps, designed and built</title>
-<meta name="description" content="Dev Attri is an independent product developer. I design and build websites and web apps, from first sketch to launch. Four products live.">
-<meta name="theme-color" content="#f7f6f2">
-<meta property="og:title" content="Dev Attri — Websites and web apps, designed and built">
-<meta property="og:description" content="Independent product developer. Design, code and launch, done by one person with no handoffs.">
-<meta property="og:image" content="https://attridevv.com/assets/work/grit.jpg">
-<meta property="og:url" content="https://attridevv.com/">
+<title>attridevv — independent product studio</title>
+<meta name="description" content="attridevv designs, builds and launches web apps, tools and websites, from first sketch to a live URL. Six products live, all open to try.">
+<meta property="og:title" content="attridevv — independent product studio">
+<meta property="og:description" content="Web apps, tools and websites, designed, built and shipped. Six products live, all open to try.">
+<meta property="og:image" content="https://attridevv.com/assets/work/post-mortem.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-:root{
-  --bg:#f7f6f2;--card:#fffefb;--ink:#141414;--ink-2:#45443f;--muted:#86847c;
-  --line:#e3e1d9;--line-2:#d2cfc4;--green:#1f9d55;
-  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
-  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --max:1120px;
-  color-scheme:light;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%;height:auto}
-::selection{background:var(--ink);color:var(--bg)}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
-.label{font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(31,157,85,.15)}
-
-/* header */
-header{position:sticky;top:0;z-index:50;background:rgba(247,246,242,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
-header.scrolled{border-bottom-color:var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
-.brand{font-weight:600;letter-spacing:-.01em;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
-.nav ul{display:flex;gap:30px;list-style:none;font-size:.92rem;color:var(--ink-2)}
-.nav ul a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;font-weight:500;font-size:.95rem;border:1px solid var(--ink);transition:background .2s,color .2s}
-.btn-dark{background:var(--ink);color:var(--bg)}
-.btn-dark:hover{background:#000}
-.btn-line:hover{background:var(--ink);color:var(--bg)}
-.btn-sm{height:38px;padding:0 16px;font-size:.88rem}
-.btn .arr{transition:transform .2s}
-.btn:hover .arr{transform:translateX(3px)}
+section{scroll-margin-top:72px}
+.sec{padding:120px 0 0}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:36px}
+.sec-head h2{font:400 clamp(36px,4.6vw,56px)/1 var(--serif);letter-spacing:-.02em}
+.sec-head h2 em{font-style:italic;color:var(--ink-3)}
+.sec-head p{color:var(--ink-2);max-width:380px;font-size:15px}
 
 /* hero */
-.hero{padding-top:104px;padding-bottom:72px}
-.status{display:inline-flex;align-items:center;gap:10px;font-size:.88rem;color:var(--ink-2);margin-bottom:34px}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.9rem,7.4vw,5.9rem);line-height:1;letter-spacing:-.025em;max-width:17ch;text-wrap:balance}
-h1 em{color:var(--muted)}
-.lede{margin-top:30px;max-width:36rem;font-size:1.15rem;color:var(--ink-2)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
-.proof{display:grid;grid-template-columns:repeat(4,1fr);margin-top:88px;border-top:1px solid var(--line)}
-.proof div{padding:22px 20px 0 0}
-.proof b{display:block;font-family:var(--serif);font-weight:400;font-size:2.1rem;line-height:1.1;letter-spacing:-.01em}
-.proof span{font-size:.88rem;color:var(--muted)}
+.hero{padding:96px 0 0}
+.hero .label{display:flex;align-items:center;gap:10px}
+.hero .label b{width:7px;height:7px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 color-mix(in srgb,var(--live) 60%,transparent);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero h1{font:400 clamp(56px,10.5vw,148px)/.9 var(--serif);letter-spacing:-.035em;margin:28px 0 0}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;margin-top:56px;align-items:start}
+.hero-copy p{font-size:19px;line-height:1.6;color:var(--ink-2);max-width:470px}
+.hero-copy p b{color:var(--ink);font-weight:500}
+.hero-cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
 
-/* sections */
-section{padding:104px 0}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:56px}
-h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.05;letter-spacing:-.02em}
-.sec-head p{max-width:24rem;color:var(--ink-2);font-size:.98rem}
+/* live board */
+.board{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.board-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.board-head .label{color:var(--ink-2)}
+.board-head button{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);background:none;border:0;cursor:pointer}
+.board-head button:hover{color:var(--accent)}
+.ping{list-style:none}
+.ping li{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;padding:11px 18px;font-size:14px}
+.ping li+li{border-top:1px dashed var(--line)}
+.ping .dot{width:8px;height:8px;border-radius:50%;background:var(--line-2);transition:background .3s}
+.ping li.up .dot{background:var(--live)}
+.ping li.down .dot{background:var(--ink-3)}
+.ping .nm b{font-weight:500}
+.ping .nm span{color:var(--ink-3);font:12px var(--mono);margin-left:8px}
+.ping .ms{font:500 12.5px var(--mono);color:var(--ink-3);min-width:70px;text-align:right}
+.ping li.up .ms{color:var(--ink)}
+.board-foot{padding:11px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);background:var(--bg-2)}
 
-/* work */
-.project{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
-.project:last-of-type{border-bottom:1px solid var(--line)}
-.project.flip .shot{order:2}
-.shot{display:block;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:#111;box-shadow:0 1px 0 var(--line),0 24px 48px -28px rgba(20,20,20,.35);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
-.shot:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--line),0 34px 60px -30px rgba(20,20,20,.45)}
-.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.p-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.live{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:500;color:var(--green)}
-.live i{width:6px;height:6px;border-radius:50%;background:var(--green)}
-.project h3{font-family:var(--serif);font-weight:400;font-size:2.4rem;line-height:1.05;letter-spacing:-.015em}
-.kicker{font-size:1rem;color:var(--ink);font-weight:500;margin-top:6px}
-.project p{color:var(--ink-2);margin-top:14px;font-size:.98rem}
-.did{list-style:none;margin-top:16px;display:grid;gap:6px;font-size:.92rem;color:var(--ink-2)}
-.did li{padding-left:18px;position:relative}
-.did li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--muted)}
-.stack{margin-top:18px;font-size:.84rem;color:var(--muted)}
-.links{display:flex;flex-wrap:wrap;gap:20px;margin-top:22px;font-size:.92rem;font-weight:500}
-.links a{border-bottom:1px solid var(--line-2);padding-bottom:2px;transition:border-color .2s}
-.links a:hover{border-color:var(--ink)}
+/* stats strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:96px}
+.strip div{padding:26px 0 24px;border-left:1px solid var(--line);padding-left:22px}
+.strip div:first-child{border-left:0;padding-left:0}
+.strip b{display:block;font:400 48px/1 var(--serif);letter-spacing:-.02em}
+.strip span{font-size:13.5px;color:var(--ink-2)}
 
-.workshop{margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;font-size:.92rem;color:var(--ink-2)}
-.workshop b{font-weight:500;color:var(--ink)}
+/* work index */
+.rows{list-style:none;border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:52px minmax(0,1.1fr) minmax(0,1.3fr) 190px;gap:24px;align-items:start;padding:28px 0;border-bottom:1px solid var(--line);position:relative}
+.row .n{font:500 12px/2.4 var(--mono);color:var(--ink-3)}
+.row h3{font:400 38px/1 var(--serif);letter-spacing:-.015em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row .st{font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:999px;border:1px solid currentColor;transform:translateY(-3px)}
+.row .st.live{color:var(--live)}
+.row .st.demo{color:var(--demo)}
+.row .what{color:var(--ink-2);font-size:15.5px;line-height:1.6}
+.row .tags{font:12px var(--mono);color:var(--ink-3);margin-top:10px}
+.row .act{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.row .act a,.row .act button{white-space:nowrap}
+.row .thumb{display:none}
+.row h3,.row .what{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover) and (min-width:900px){.row:hover h3,.row:hover .what{transform:translateX(8px)}}
+.workshop{margin-top:22px;font-size:14px;color:var(--ink-3)}
+.workshop b{color:var(--ink-2);font-weight:500}
 
-/* what I bring */
-.caps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
-.cap{padding:30px 30px 8px 0}
-.cap + .cap{padding-left:30px;border-left:1px solid var(--line)}
-.cap .label{display:block;margin-bottom:16px}
-.cap h3{font-size:1.25rem;font-weight:600;letter-spacing:-.015em;margin-bottom:10px}
-.cap p{color:var(--ink-2);font-size:.95rem}
-.cap ul{list-style:none;margin-top:20px;font-size:.92rem}
-.cap li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
-.cap li span:last-child{color:var(--muted);font-size:.82rem}
-.fit{margin-top:48px;padding:26px 28px;background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline}
-.fit .label{flex-basis:100%}
-.fit span{font-size:1rem}
-.fit span:not(.label)::before{content:"→ ";color:var(--muted)}
+/* cursor preview */
+.peek{position:fixed;left:0;top:0;width:380px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .2s,transform .25s cubic-bezier(.2,.7,.2,1);box-shadow:0 30px 60px -20px rgba(0,0,0,.35);border:1px solid var(--line);background:var(--bg-2)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover;object-position:top}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.svc article{padding:30px 28px 34px 0}
+.svc article+article{border-left:1px solid var(--line);padding-left:28px}
+.svc .label{display:block;margin-bottom:18px}
+.svc h3{font:400 30px/1.1 var(--serif);letter-spacing:-.01em;margin-bottom:12px}
+.svc p{color:var(--ink-2);font-size:15px}
+.svc ul{list-style:none;margin-top:18px;font-size:14px}
+.svc li{padding:7px 0;border-top:1px dashed var(--line);display:flex;gap:10px}
+.svc li::before{content:"→";color:var(--accent);font-family:var(--mono)}
 
 /* process */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
-.step{border-top:1px solid var(--ink);padding-top:22px}
-.step .n{font-family:var(--serif);font-size:2.4rem;line-height:1;color:var(--muted)}
-.step h3{font-size:1.1rem;font-weight:600;margin:16px 0 8px;letter-spacing:-.01em}
-.step p{color:var(--ink-2);font-size:.94rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr)}
+.step{padding:22px 22px 0 0;border-top:1px solid var(--line);position:relative}
+.step::before{content:"";position:absolute;top:-1px;left:0;width:36px;height:1px;background:var(--accent)}
+.step .label{display:block;margin-bottom:14px}
+.step h3{font-size:17px;font-weight:600;margin-bottom:6px;letter-spacing:-.01em}
+.step p{color:var(--ink-2);font-size:14.5px}
 
-/* about */
-.about{display:grid;grid-template-columns:1fr 1.5fr;gap:72px;align-items:start}
-.about-body p{font-size:1.15rem;color:var(--ink-2);margin-bottom:20px}
-.about-body strong{color:var(--ink);font-weight:500}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
-.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1.1}
-.facts span{font-size:.86rem;color:var(--muted)}
+/* writing */
+.posts .date{font:12px var(--mono);color:var(--ink-3)}
+.sec-head p a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--accent)}
 
 /* contact */
-.contact{padding:120px 0 112px;text-align:center;border-top:1px solid var(--line)}
-.contact h2{font-size:clamp(2.8rem,7vw,5.4rem);line-height:1}
-.contact p{color:var(--ink-2);margin:22px auto 36px;max-width:31rem;font-size:1.08rem}
-.mail{font-size:clamp(1.05rem,2.6vw,1.3rem);height:60px;padding:0 30px}
-.socials{display:flex;justify-content:center;flex-wrap:wrap;gap:26px;margin-top:34px;font-size:.92rem;color:var(--ink-2)}
-.socials a{border-bottom:1px solid var(--line-2);padding-bottom:2px}
-.socials a:hover{color:var(--ink);border-color:var(--ink)}
+.contact{padding:140px 0 110px}
+.contact h2{font:400 clamp(52px,9vw,124px)/.92 var(--serif);letter-spacing:-.035em;margin-top:22px}
+.contact h2 em{font-style:italic;color:var(--accent)}
+.contact .mail{display:inline-block;margin-top:40px;font:400 clamp(26px,4vw,46px)/1.1 var(--serif);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:6px;transition:color .15s,border-color .15s;word-break:break-all}
+.contact .mail:hover{color:var(--accent);border-color:var(--accent)}
+.contact p{color:var(--ink-2);max-width:520px;margin-top:26px;font-size:16px}
+.contact .links{display:flex;gap:22px;margin-top:30px;font-size:14px}
+.contact .links a{color:var(--ink-2);text-decoration:none}
+.contact .links a:hover{color:var(--ink)}
 
-footer{border-top:1px solid var(--line);padding:26px 0 34px}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.86rem;color:var(--muted)}
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
 
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(10,10,10,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:28px}
+.modal.open{display:flex}
+.mwin{width:min(1240px,100%);height:min(820px,100%);background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 100px -20px rgba(0,0,0,.5);border:1px solid var(--line)}
+.mbar{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.mbar .url{flex:1;font:12.5px var(--mono);color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mbar a,.mbar button{font:500 13px var(--sans);color:var(--ink-2);text-decoration:none;background:none;border:0;cursor:pointer;padding:6px 8px;white-space:nowrap}
+.mbar a:hover,.mbar button:hover{color:var(--ink)}
+.mbar .x{font-size:20px;line-height:1}
+.mbody{flex:1;position:relative;background:#fff}
+.mbody iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mload{position:absolute;inset:0;display:grid;place-items:center;font:13px var(--mono);color:#8b8880}
 
-/* secret door */
+/* the door */
 .portal{position:fixed;inset:0;z-index:999;pointer-events:none;display:flex}
 .portal i{flex:1;transform:scaleX(0);transition:transform .7s cubic-bezier(.7,0,.2,1)}
-.portal i:first-child{background:radial-gradient(circle at 70% 50%,#5c120c,#160403 70%);transform-origin:left}
-.portal i:last-child{background:radial-gradient(circle at 30% 50%,#0c2a5c,#030814 70%);transform-origin:right}
+.portal i:first-child{background:radial-gradient(circle at 70% 50%,#0f1838,#03050c 70%);transform-origin:left}
+.portal i:last-child{background:radial-gradient(circle at 30% 50%,#1a1236,#03050c 70%);transform-origin:right}
 .portal.go i{transform:scaleX(1)}
-.portal::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#a855f7;box-shadow:0 0 30px 6px rgba(168,85,247,.6);opacity:0;transition:opacity .3s .55s}
+.portal::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#f0d9a5;box-shadow:0 0 30px 6px rgba(240,217,165,.6);opacity:0;transition:opacity .3s .55s}
 .portal.go::after{opacity:1}
 
-@media (max-width:900px){
-  .project,.project.flip{grid-template-columns:1fr;gap:28px}
-  .project.flip .shot{order:0}
-  .caps{grid-template-columns:1fr}
-  .cap,.cap + .cap{padding:26px 0 6px;border-left:0}
-  .cap + .cap{border-top:1px solid var(--line)}
-  .steps{grid-template-columns:1fr 1fr;gap:32px 24px}
-  .about{grid-template-columns:1fr;gap:20px}
-  .proof{grid-template-columns:1fr 1fr}
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .row{grid-template-columns:40px 1fr;gap:10px 16px}
+  .row .what-wrap,.row .act{grid-column:2}
+  .row .act{flex-direction:row;align-items:center;margin-top:6px;flex-wrap:wrap}
+  .svc{grid-template-columns:1fr}
+  .svc article+article{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .steps{grid-template-columns:1fr 1fr;gap:28px 0}
 }
-@media (max-width:640px){
-  .wrap{padding:0 16px}
-  .nav ul{display:none}
-  .hero{padding-top:64px;padding-bottom:48px}
-  .proof{margin-top:56px}
-  section{padding:72px 0}
-  .sec-head{flex-direction:column;align-items:flex-start;margin-bottom:36px}
-  .project{padding:40px 0}
-  .project h3{font-size:2rem}
+@media (max-width:720px){
+  .hero{padding-top:56px}
+  .sec{padding-top:88px}
+  .sec-head{flex-direction:column;gap:12px}
+  .strip{grid-template-columns:1fr 1fr;margin-top:72px}
+  .strip div:nth-child(3){border-left:0;padding-left:0}
+  .strip div:nth-child(n+3){border-top:1px solid var(--line)}
+  .row h3{font-size:32px}
+  .row .thumb{display:block;border-radius:8px;border:1px solid var(--line);aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%;margin:6px 0 14px}
   .steps{grid-template-columns:1fr}
-  .facts b{font-size:1.5rem}
-  .about-body p{font-size:1.05rem}
-  .contact{padding:88px 0 80px}
+  .modal{padding:0}.mwin{border-radius:0;height:100%}
+  .contact{padding:100px 0 80px}
 }
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important}
-}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <div class="brand" id="brand" title="Dev Attri">Dev Attri</div>
-    <ul>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#about">About</a></li>
-    </ul>
-    <a class="btn btn-dark btn-sm" href="#contact">Start a project</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <button class="brand" id="brand" type="button" aria-label="attridevv, back to top"><i></i>attridevv</button>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="/writing/">Writing</a>
+      <a class="btn sm solid" href="#contact">Start a project</a>
+    </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap hero">
-    <div class="status"><span class="dot"></span>Available for freelance projects</div>
-    <h1>I design and build websites and web apps <em>that people actually use.</em></h1>
-    <p class="lede">I'm Dev Attri, an independent product developer in India. I take an idea from first sketch to a live product: design, code and launch, done by one person with no handoffs.</p>
-    <div class="cta">
-      <a class="btn btn-dark" href="mailto:attridevv@proton.me?subject=Project%20enquiry">Start a project <span class="arr">→</span></a>
-      <a class="btn btn-line" href="#work">See the work</a>
-    </div>
-    <div class="proof">
-      <div><b>6</b><span>Products live today</span></div>
-      <div><b>1</b><span>Person, design to deploy</span></div>
-      <div><b>0 → 1</b><span>Idea to launched product</span></div>
-      <div><b>IST</b><span>Based in India, works remotely</span></div>
-    </div>
-  </div>
-
-  <section id="work">
+  <section class="hero">
     <div class="wrap">
-      <div class="sec-head">
-        <h2>Selected work</h2>
-        <p>Every one of these is live. Click through and use them. That's the best way to judge my work.</p>
-      </div>
+      <div class="label"><b aria-hidden="true"></b>Independent product studio · Open for new projects</div>
+      <h1>Ideas in.<br><em>Products</em> out.</h1>
 
-      <article class="project">
-        <a class="shot" href="https://gritier.attridevv.com" target="_blank" rel="noopener" aria-label="Open GRIT">
-          <img src="/assets/work/grit.jpg" alt="GRIT landing page: One OS for every rep, every mile." width="1440" height="900" loading="lazy">
-        </a>
-        <div>
-          <div class="p-top"><span class="label">01</span><span class="live"><i></i>Live</span></div>
-          <h3>GRIT</h3>
-          <div class="kicker">Performance OS for hybrid athletes</div>
-          <p>One platform that replaces four apps: adaptive training plans, a social training feed, adaptive nutrition coaching and periodization, all in a single dashboard.</p>
-          <ul class="did">
-            <li>24-model Postgres schema, 6 analytics engines</li>
-            <li>Auth, onboarding, plans, logging and coaching end to end</li>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p>I design, build and launch <b>web apps, tools and websites</b>, from the first sketch to a live link your users can open today. One person, start to finish, so nothing gets lost between a designer, a developer and a deadline.</p>
+          <div class="hero-cta">
+            <a class="btn solid" href="#contact">Start a project</a>
+            <a class="btn" href="#work">See the work ↓</a>
+          </div>
+        </div>
+
+        <div class="board" aria-label="Live products status">
+          <div class="board-head"><span class="label">Live right now</span><button type="button" id="reping">Check again</button></div>
+          <ul class="ping" id="ping">
+            <li data-url="https://attridevv.github.io/post-mortem/"><i class="dot"></i><span class="nm"><b>Post-Mortem</b><span>github.io</span></span><span class="ms">…</span></li>
+            <li data-url="https://max-workspace-app.vercel.app/app"><i class="dot"></i><span class="nm"><b>Max Workspace</b><span>vercel.app</span></span><span class="ms">…</span></li>
+            <li data-url="https://gritier.attridevv.com/"><i class="dot"></i><span class="nm"><b>GRIT</b><span>attridevv.com</span></span><span class="ms">…</span></li>
+            <li data-url="https://calorified.vercel.app/"><i class="dot"></i><span class="nm"><b>Calorified</b><span>vercel.app</span></span><span class="ms">…</span></li>
+            <li data-url="https://attridevv.github.io/5-level-up/"><i class="dot"></i><span class="nm"><b>5 Level Up</b><span>github.io</span></span><span class="ms">…</span></li>
+            <li data-url="https://attridevv.github.io/weather/"><i class="dot"></i><span class="nm"><b>Weather</b><span>github.io</span></span><span class="ms">…</span></li>
           </ul>
-          <div class="stack">Next.js 16 · React 19 · TypeScript · Prisma · Postgres · Clerk</div>
-          <div class="links"><a href="https://gritier.attridevv.com" target="_blank" rel="noopener">Visit live ↗</a><a href="https://github.com/attridevv/grit" target="_blank" rel="noopener">Source ↗</a></div>
+          <div class="board-foot">Pinged from your browser just now. Not screenshots: these are running.</div>
         </div>
-      </article>
+      </div>
 
-      <article class="project flip">
-        <a class="shot" href="https://max-workspace-app.vercel.app/app" target="_blank" rel="noopener" aria-label="Open Max Workspace">
-          <img src="/assets/work/max-workspace.jpg" alt="Max Workspace monthly view with a habit grid and goals." width="1440" height="900" loading="lazy">
-        </a>
-        <div>
-          <div class="p-top"><span class="label">02</span><span class="live"><i></i>Live</span></div>
-          <h3>Max Workspace</h3>
-          <div class="kicker">An analog-first journaling system</div>
-          <p>A paper notebook method with a quiet digital companion: monthly spreads, habits, goals, highlights and a year-in-review you can print. Local-first, so your data never leaves the device.</p>
-          <ul class="did">
-            <li>Editorial landing site + companion web app</li>
-            <li>Quick capture, archive chapters, JSON export / import</li>
-          </ul>
-          <div class="stack">Next.js 16 · Astro 5 · TypeScript · Tailwind v4 · Playwright</div>
-          <div class="links"><a href="https://max-workspace-app.vercel.app/app" target="_blank" rel="noopener">Open the app ↗</a><a href="https://attridevv.github.io/max-workspace/" target="_blank" rel="noopener">Landing ↗</a><a href="https://github.com/attridevv/max-workspace" target="_blank" rel="noopener">Source ↗</a></div>
-        </div>
-      </article>
-
-      <article class="project">
-        <a class="shot" href="https://calorified.vercel.app" target="_blank" rel="noopener" aria-label="Open Calorified">
-          <img src="/assets/work/calorified.jpg" alt="Calorified home screen: Track. Fuel. Thrive." width="1440" height="900" loading="lazy">
-        </a>
-        <div>
-          <div class="p-top"><span class="label">03</span><span class="live"><i></i>Live</span></div>
-          <h3>Calorified</h3>
-          <div class="kicker">Nutrition tracking with AI food lookup</div>
-          <p>Macros, water, body stats and weekly trends. Describe a meal in plain words and an AI lookup fills in the nutrition for you.</p>
-          <div class="stack">Next.js · OpenAI API · Prisma · Clerk</div>
-          <div class="links"><a href="https://calorified.vercel.app" target="_blank" rel="noopener">Visit live ↗</a><a href="https://github.com/attridevv/calorified" target="_blank" rel="noopener">Source ↗</a></div>
-        </div>
-      </article>
-
-      <article class="project flip">
-        <a class="shot" href="https://attridevv.github.io/weather/" target="_blank" rel="noopener" aria-label="Open Weather">
-          <img src="/assets/work/weather.jpg" alt="Weather app showing current conditions in London." width="1440" height="900" loading="lazy">
-        </a>
-        <div>
-          <div class="p-top"><span class="label">04</span><span class="live"><i></i>Live</span></div>
-          <h3>Weather</h3>
-          <div class="kicker">Fast, clean forecasts for any city</div>
-          <p>Search any city for current conditions, feels-like, UV, wind and a 7-day forecast. No frameworks and no API keys, built on the Open-Meteo API.</p>
-          <div class="stack">HTML · CSS · JavaScript · Open-Meteo</div>
-          <div class="links"><a href="https://attridevv.github.io/weather/" target="_blank" rel="noopener">Visit live ↗</a><a href="https://github.com/attridevv/weather" target="_blank" rel="noopener">Source ↗</a></div>
-        </div>
-      </article>
-
-      <article class="project">
-        <a class="shot" href="https://attridevv.github.io/post-mortem/" target="_blank" rel="noopener" aria-label="Open Post-Mortem">
-          <img src="/assets/work/post-mortem.jpg" alt="Post-Mortem: chess.com profile, ratings and recent games ready for review." width="1440" height="900" loading="lazy">
-        </a>
-        <div>
-          <div class="p-top"><span class="label">05</span><span class="live"><i></i>Live</span></div>
-          <h3>Post-Mortem</h3>
-          <div class="kicker">Chess game review, run in the browser</div>
-          <p>Pulls my chess.com games and reviews every move with Stockfish 19, right in the browser: move grades, accuracy, an analysis board, insights across hundreds of games, and an opening course with spaced repetition.</p>
-          <div class="stack">JavaScript · Stockfish (WASM) · Web Workers · chess.com API</div>
-          <div class="links"><a href="https://attridevv.github.io/post-mortem/" target="_blank" rel="noopener">Visit live ↗</a><a href="https://github.com/attridevv/post-mortem" target="_blank" rel="noopener">Source ↗</a></div>
-        </div>
-      </article>
-
-      <article class="project flip">
-        <a class="shot" href="https://attridevv.github.io/5-level-up/" target="_blank" rel="noopener" aria-label="Open 5 Level Up">
-          <img src="/assets/work/5-level-up.jpg" alt="5 Level Up focus timer showing a 25 minute session." width="1440" height="900" loading="lazy">
-        </a>
-        <div>
-          <div class="p-top"><span class="label">06</span><span class="live"><i></i>Live</span></div>
-          <h3>5 Level Up</h3>
-          <div class="kicker">A focus timer that makes you lock in</div>
-          <p>Pomodoro sessions linked to your tasks, a full-screen lock-in mode, and Screen Time-style stats with streaks, levels and achievements. One file, works offline, nothing to sign up for.</p>
-          <div class="stack">HTML · CSS · JavaScript · localStorage</div>
-          <div class="links"><a href="https://attridevv.github.io/5-level-up/" target="_blank" rel="noopener">Visit live ↗</a><a href="https://github.com/attridevv/5-level-up" target="_blank" rel="noopener">Source ↗</a></div>
-        </div>
-      </article>
-
-      <div class="workshop">
-        <span class="label">In the workshop</span>
-        <span><b>Prana Trails</b>, brand and site for a Himalayan wellness retreat</span>
+      <div class="strip rv">
+        <div><b>8</b><span>products built</span></div>
+        <div><b>6</b><span>live and open to try</span></div>
+        <div><b>1</b><span>person, sketch to ship</span></div>
+        <div><b>0</b><span>templates used</span></div>
       </div>
     </div>
   </section>
 
-  <section id="services">
+  <section class="sec" id="work">
     <div class="wrap">
-      <div class="sec-head">
-        <h2>What I bring</h2>
-        <p>Design, build and launch in one place. You talk to the person who writes the code.</p>
+      <div class="sec-head rv">
+        <h2>Selected work <em>(8)</em></h2>
+        <p>Don't take my word for it. Every live product opens right here: the real thing, not a mock-up.</p>
       </div>
-      <div class="caps">
-        <div class="cap">
-          <span class="label">01 · Build</span>
-          <h3>Front-end &amp; full-stack</h3>
-          <p>Fast, accessible interfaces and the back end behind them: auth, databases, APIs and deploys.</p>
-          <ul><li><span>Next.js · React</span><span>Daily</span></li><li><span>TypeScript</span><span>Daily</span></li><li><span>Prisma · Postgres</span><span>Shipped</span></li><li><span>Vercel · GitHub Pages</span><span>Shipped</span></li></ul>
-        </div>
-        <div class="cap">
-          <span class="label">02 · Design</span>
-          <h3>UI / UX</h3>
-          <p>Clear visual systems, considered typography and interfaces that feel good to use. No templates.</p>
-          <ul><li><span>Design systems</span><span>Tokens</span></li><li><span>Editorial layouts</span><span>Type-led</span></li><li><span>Interaction &amp; motion</span><span>CSS</span></li><li><span>Responsive / mobile</span><span>Always</span></li></ul>
-        </div>
-        <div class="cap">
-          <span class="label">03 · Launch</span>
-          <h3>Product &amp; GTM</h3>
-          <p>Operations and go-to-market thinking, so what gets built is what people need.</p>
-          <ul><li><span>Operations management</span><span>Qualified</span></li><li><span>GTM marketing</span><span>Qualified</span></li><li><span>Data &amp; algorithms</span><span>Learning</span></li><li><span>Reinforcement learning</span><span>Learning</span></li></ul>
-        </div>
-      </div>
-      <div class="fit">
-        <span class="label">Good fit if you need</span>
-        <span>A landing page that converts</span>
-        <span>An MVP web app, built end to end</span>
-        <span>A redesign of a site that feels dated</span>
-        <span>A dashboard or internal tool</span>
-      </div>
+
+      <ol class="rows">
+        <li class="row rv" data-img="/assets/work/post-mortem.jpg">
+          <span class="n">01</span>
+          <div><h3>Post-Mortem <span class="st live">Live</span></h3></div>
+          <div class="what-wrap">
+            <img class="thumb" src="/assets/work/post-mortem.jpg" alt="" loading="lazy">
+            <p class="what">Chess game review for anyone. Type a chess.com username and every game gets accuracy, blunders and best moves, worked out by a chess engine on the visitor's own device. No server, no running cost.</p>
+            <div class="tags">Stockfish WASM · Web Workers · Zero backend</div>
+          </div>
+          <div class="act"><button class="btn sm solid" data-live="https://attridevv.github.io/post-mortem/" data-name="Post-Mortem">Try it live</button><a class="btn sm" href="https://github.com/attridevv/post-mortem" target="_blank" rel="noopener">Source</a></div>
+        </li>
+        <li class="row rv" data-img="/assets/work/max-workspace.jpg">
+          <span class="n">02</span>
+          <div><h3>Max Workspace <span class="st live">Live</span></h3></div>
+          <div class="what-wrap">
+            <img class="thumb" src="/assets/work/max-workspace.jpg" alt="" loading="lazy">
+            <p class="what">A journaling system: a paper-notebook method with a companion app for habits, goals, moods and numbers, all drawn as charts. Works offline, with day and night themes.</p>
+            <div class="tags">Astro · Next.js · Hand-drawn SVG charts</div>
+          </div>
+          <div class="act"><button class="btn sm solid" data-live="https://max-workspace-app.vercel.app/app" data-name="Max Workspace">Try it live</button><a class="btn sm" href="https://github.com/attridevv/max-workspace" target="_blank" rel="noopener">Source</a></div>
+        </li>
+        <li class="row rv" data-img="/assets/work/grit.jpg">
+          <span class="n">03</span>
+          <div><h3>GRIT <span class="st live">Live</span></h3></div>
+          <div class="what-wrap">
+            <img class="thumb" src="/assets/work/grit.jpg" alt="" loading="lazy">
+            <p class="what">A training platform: adaptive plans, workout logging and performance analytics, with sign-in and a real database behind it.</p>
+            <div class="tags">Next.js · Postgres · Auth</div>
+          </div>
+          <div class="act"><a class="btn sm solid" href="https://gritier.attridevv.com" target="_blank" rel="noopener">Open live ↗</a><a class="btn sm" href="https://github.com/attridevv/grit" target="_blank" rel="noopener">Source</a></div>
+        </li>
+        <li class="row rv" data-img="/assets/work/calorified.jpg">
+          <span class="n">04</span>
+          <div><h3>Calorified <span class="st live">Live</span></h3></div>
+          <div class="what-wrap">
+            <img class="thumb" src="/assets/work/calorified.jpg" alt="" loading="lazy">
+            <p class="what">A calorie tracker you write to in plain words, like “2 roti, 150g paneer”. A built-in Indian and global food database does the maths, with streaks and weekly weigh-ins.</p>
+            <div class="tags">Next.js · Postgres · Food database</div>
+          </div>
+          <div class="act"><a class="btn sm solid" href="https://calorified.vercel.app" target="_blank" rel="noopener">Open live ↗</a><a class="btn sm" href="https://github.com/attridevv/calorified" target="_blank" rel="noopener">Source</a></div>
+        </li>
+        <li class="row rv" data-img="/assets/work/5-level-up.jpg">
+          <span class="n">05</span>
+          <div><h3>5 Level Up <span class="st live">Live</span></h3></div>
+          <div class="what-wrap">
+            <img class="thumb" src="/assets/work/5-level-up.jpg" alt="" loading="lazy">
+            <p class="what">A focus timer with a full-screen lock-in mode, tasks, and Screen Time-style stats with streaks and achievements. One file, no dependencies, works offline.</p>
+            <div class="tags">Vanilla JS · Offline · 0 dependencies</div>
+          </div>
+          <div class="act"><button class="btn sm solid" data-live="https://attridevv.github.io/5-level-up/" data-name="5 Level Up">Try it live</button><a class="btn sm" href="https://github.com/attridevv/5-level-up" target="_blank" rel="noopener">Source</a></div>
+        </li>
+        <li class="row rv" data-img="/assets/work/ippo.jpg">
+          <span class="n">06</span>
+          <div><h3>Ippo <span class="st demo">Demo</span></h3></div>
+          <div class="what-wrap">
+            <img class="thumb" src="/assets/work/ippo.jpg" alt="" loading="lazy">
+            <p class="what">A language-learning app: daily plan, spaced-repetition deck, grammar library and a mock exam. Its AI tutor runs on Claude and needs an API key, so that part is off in the demo.</p>
+            <div class="tags">Spaced repetition · Speech · Claude</div>
+          </div>
+          <div class="act"><a class="btn sm" href="https://github.com/attridevv/ippo" target="_blank" rel="noopener">Source</a></div>
+        </li>
+        <li class="row rv" data-img="/assets/work/red-lock.jpg">
+          <span class="n">07</span>
+          <div><h3>Red Lock <span class="st demo">Demo</span></h3></div>
+          <div class="what-wrap">
+            <img class="thumb" src="/assets/work/red-lock.jpg" alt="" loading="lazy">
+            <p class="what">An exam-prep planner: it researches any exam, builds a study plan, then runs drills and timed mock tests. Built on Claude, so it needs an API key to come alive.</p>
+            <div class="tags">Next.js · Claude · Structured output</div>
+          </div>
+          <div class="act"><a class="btn sm" href="https://github.com/attridevv/red-lock" target="_blank" rel="noopener">Source</a></div>
+        </li>
+        <li class="row rv" data-img="/assets/work/weather.jpg">
+          <span class="n">08</span>
+          <div><h3>Weather <span class="st live">Live</span></h3></div>
+          <div class="what-wrap">
+            <img class="thumb" src="/assets/work/weather.jpg" alt="" loading="lazy">
+            <p class="what">A clean, fast weather app: search any city, get the forecast. Small on purpose.</p>
+            <div class="tags">JavaScript · Public API</div>
+          </div>
+          <div class="act"><button class="btn sm solid" data-live="https://attridevv.github.io/weather/" data-name="Weather">Try it live</button><a class="btn sm" href="https://github.com/attridevv/weather" target="_blank" rel="noopener">Source</a></div>
+        </li>
+      </ol>
+      <p class="workshop rv">In the workshop: <b>Rare Element</b>, a luxury-minimal clothing storefront with payments.</p>
     </div>
   </section>
 
-  <section id="process">
+  <section class="sec" id="services">
     <div class="wrap">
-      <div class="sec-head">
-        <h2>How a project runs</h2>
-        <p>Simple, written down, and no surprises.</p>
+      <div class="sec-head rv">
+        <h2>What I build <em>for you</em></h2>
+        <p>Fixed scope, a clear price up front, and a working link from the first week.</p>
       </div>
-      <div class="steps">
-        <div class="step"><div class="n">01</div><h3>Talk</h3><p>A short call or email. You explain the problem, and I tell you honestly whether I'm the right fit.</p></div>
-        <div class="step"><div class="n">02</div><h3>Plan</h3><p>A written scope, timeline and quote, agreed before any work starts.</p></div>
-        <div class="step"><div class="n">03</div><h3>Build</h3><p>You get a live preview link early and watch the work take shape as it happens.</p></div>
-        <div class="step"><div class="n">04</div><h3>Launch</h3><p>Deployed on your domain, with the code and every account handed over to you.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="wrap about">
-      <div><h2>About</h2></div>
-      <div class="about-body">
-        <p>I'm <strong>Dev Attri</strong>, a 20-year-old developer from India who builds the tools I wish existed.</p>
-        <p>I train as a <strong>hybrid athlete</strong>, running and lifting, which is where GRIT and Calorified came from. I write, which is why Max Workspace exists. Every project starts with a real problem in my own life, then gets the care it would need for everyone else's.</p>
-        <p>I care about the details most people skip: type that reads well, interfaces that feel fast, and actually <strong>shipping</strong> instead of polishing forever.</p>
-        <div class="facts">
-          <div><b>4</b><span>Products live</span></div>
-          <div><b>Half</b><span>Marathon finisher</span></div>
-          <div><b>0 → 1</b><span>Idea to launch</span></div>
-        </div>
+      <div class="svc rv">
+        <article>
+          <span class="label">01 · Product</span>
+          <h3>Web apps</h3>
+          <p>Your idea as a real product people sign in to and use: dashboards, trackers, internal tools, MVPs to show investors.</p>
+          <ul><li>Accounts, database, payments</li><li>Charts and analytics</li><li>AI features where they help</li></ul>
+        </article>
+        <article>
+          <span class="label">02 · Presence</span>
+          <h3>Websites</h3>
+          <p>Fast, distinctive sites for brands, studios and launches. Designed from scratch, never a template, easy to keep up to date.</p>
+          <ul><li>Landing pages and portfolios</li><li>Storefronts</li><li>Loads fast on any phone</li></ul>
+        </article>
+        <article>
+          <span class="label">03 · Tools</span>
+          <h3>Interactive tools</h3>
+          <p>Calculators, planners, analysers and in-browser apps that run on the visitor's device and cost close to nothing to host.</p>
+          <ul><li>Works offline</li><li>No server bills</li><li>Built around one job, done well</li></ul>
+        </article>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="contact">
+  <section class="sec" id="process">
     <div class="wrap">
-      <h2>Have a project in mind?</h2>
-      <p>Tell me what you're building. Freelance work, collaborations, or just a good idea: my inbox is open.</p>
-      <a class="btn btn-dark mail" href="mailto:attridevv@proton.me?subject=Project%20enquiry">attridevv@proton.me <span class="arr">→</span></a>
-      <div class="socials">
-        <a href="https://github.com/attridevv" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://x.com/attridevv" target="_blank" rel="noopener">X / Twitter</a>
-        <a href="https://youtube.com/@attridevv" target="_blank" rel="noopener">YouTube</a>
+      <div class="sec-head rv">
+        <h2>How a project <em>runs</em></h2>
+        <p>Short loops, real links, no disappearing for a month.</p>
       </div>
+      <div class="steps rv">
+        <div class="step"><span class="label">Step 01</span><h3>Call</h3><p>We talk through what you need, who it's for and when. You get a written scope and a fixed price.</p></div>
+        <div class="step"><span class="label">Step 02</span><h3>Sketch &amp; design</h3><p>Rough sketches first, then a real design. You see how it looks and works before any heavy building.</p></div>
+        <div class="step"><span class="label">Step 03</span><h3>Build</h3><p>Built in the open on a live preview link. You click through progress every few days, not at the end.</p></div>
+        <div class="step"><span class="label">Step 04</span><h3>Ship &amp; hand over</h3><p>Launched on your domain, tested on phones, with the code and accounts handed to you. It's yours.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="writing">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>Writing</h2>
+        <p>Notes from building real products: what worked, what broke, what it cost. <a href="/writing/">All writing →</a></p>
+      </div>
+      <ul class="posts rv">
+        <li><a href="/writing/chess-engine-in-the-browser/"><span class="date">Dec 2026</span><div><h3>Running a chess engine in the browser, for free</h3><p>How Post-Mortem reviews thousands of games with no server, and why your next tool might not need one either.</p></div><span class="arrow">→</span></a></li>
+        <li><a href="/writing/before-i-call-it-shipped/"><span class="date">Dec 2026</span><div><h3>What I check before I call something shipped</h3><p>The short list every product goes through before it gets a link. Most of it came from things that broke.</p></div><span class="arrow">→</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <span class="label">Contact</span>
+      <h2>Have something<br>to <em>build?</em></h2>
+      <a class="mail" href="mailto:attridevv@proton.me?subject=Project%20enquiry">attridevv@proton.me</a>
+      <p>Tell me what it is, who it's for and when you need it. You'll get a straight answer on whether I'm the right fit, and a rough price.</p>
+      <div class="links"><a href="https://github.com/attridevv" target="_blank" rel="noopener">GitHub ↗</a><a href="https://x.com/attridevv" target="_blank" rel="noopener">X ↗</a></div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <span>© 2026 Dev Attri</span>
-    <span>Designed and built by hand</span>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 attridevv · Designed and built by hand.</span>
+    <nav><a href="#work">Work</a><a href="/writing/">Writing</a><a href="#contact">Contact</a></nav>
   </div>
 </footer>
+
+<div class="peek" id="peek" aria-hidden="true"><img alt="" id="peek-img"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Live preview">
+  <div class="mwin">
+    <div class="mbar">
+      <div class="url" id="m-url"></div>
+      <a id="m-open" href="#" target="_blank" rel="noopener">New tab ↗</a>
+      <button class="x" id="m-close" type="button" aria-label="Close preview">×</button>
+    </div>
+    <div class="mbody" id="m-body"></div>
+  </div>
+</div>
 
 <div class="portal" id="portal" aria-hidden="true"><i></i><i></i></div>
 
 <script>
 (function(){
-  var h=document.querySelector('header');
-  function onScroll(){h.classList.toggle('scrolled',window.scrollY>8)}
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var top=document.getElementById('top');
+  function onScroll(){top.classList.toggle('scrolled',window.scrollY>8)}
   onScroll();window.addEventListener('scroll',onScroll,{passive:true});
 
+  /* live board: time a real request to each product from this browser */
+  var rows=[].slice.call(document.querySelectorAll('#ping li'));
+  function pingAll(){
+    rows.forEach(function(li){
+      var ms=li.querySelector('.ms');li.className='';ms.textContent='…';
+      var t=performance.now(),done=false;
+      var ctl='AbortController' in window?new AbortController():null;
+      var to=setTimeout(function(){if(ctl)ctl.abort()},8000);
+      fetch(li.dataset.url+(li.dataset.url.indexOf('?')<0?'?':'&')+'ping='+Date.now(),{mode:'no-cors',cache:'no-store',signal:ctl?ctl.signal:undefined})
+        .then(function(){if(done)return;done=true;clearTimeout(to);li.className='up';ms.textContent=Math.round(performance.now()-t)+' ms'})
+        .catch(function(){if(done)return;done=true;clearTimeout(to);li.className='down';ms.textContent='no reply'});
+    });
+  }
+  pingAll();
+  document.getElementById('reping').addEventListener('click',pingAll);
 
-  // the door, for the people who know
+  /* reveal */
+  var rv=[].slice.call(document.querySelectorAll('.rv'));
+  if(reduce||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -30px 0px'});rv.forEach(function(e){io.observe(e)})}
+
+  /* cursor preview over the work list */
+  var peek=document.getElementById('peek'),pimg=document.getElementById('peek-img');
+  if(window.matchMedia('(hover:hover) and (min-width:900px)').matches){
+    var x=0,y=0,cx=0,cy=0,raf=null;
+    var place=function(){peek.style.left=cx+'px';peek.style.top=cy+'px'};
+    var loop=function(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;place();raf=requestAnimationFrame(loop)};
+    var aim=function(e){x=Math.min(e.clientX+230,window.innerWidth-200);y=Math.max(130,Math.min(e.clientY,window.innerHeight-130))};
+    document.querySelectorAll('.row').forEach(function(r){
+      r.addEventListener('mouseenter',function(e){pimg.src=r.dataset.img;aim(e);cx=x;cy=y;place();peek.classList.add('on');if(!raf&&!reduce)raf=requestAnimationFrame(loop)});
+      r.addEventListener('mousemove',function(e){aim(e);if(reduce){cx=x;cy=y;place()}});
+      r.addEventListener('mouseleave',function(){peek.classList.remove('on');cancelAnimationFrame(raf);raf=null});
+    });
+    document.querySelectorAll('.row .act').forEach(function(a){
+      a.addEventListener('mouseenter',function(){peek.classList.remove('on')});
+      a.addEventListener('mouseleave',function(e){if(a.closest('.row').contains(e.relatedTarget))peek.classList.add('on')});
+    });
+  }
+
+  /* try it live */
+  var modal=document.getElementById('modal'),mbody=document.getElementById('m-body'),lastFocus=null;
+  function openLive(url,name){
+    lastFocus=document.activeElement;
+    document.getElementById('m-url').textContent=url.replace(/^https?:\/\//,'').replace(/\/$/,'');
+    document.getElementById('m-open').href=url;
+    mbody.innerHTML='<div class="mload">Loading '+name+'…</div>';
+    var fr=document.createElement('iframe');fr.src=url;fr.title=name+' (live)';fr.setAttribute('allow','fullscreen; clipboard-write');
+    mbody.appendChild(fr);
+    modal.classList.add('open');document.body.style.overflow='hidden';peek.classList.remove('on');
+    document.getElementById('m-close').focus();
+  }
+  function closeLive(){modal.classList.remove('open');mbody.innerHTML='';document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+  document.querySelectorAll('[data-live]').forEach(function(b){b.addEventListener('click',function(){openLive(b.dataset.live,b.dataset.name)})});
+  document.getElementById('m-close').addEventListener('click',closeLive);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeLive()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeLive()});
+
+  /* the door, for the people who know */
   var portal=document.getElementById('portal'),opening=false;
   function open(){
     if(opening)return;opening=true;
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){location.href='/aka/';return}
+    if(reduce){location.href='/aka/';return}
     portal.style.pointerEvents='auto';
     requestAnimationFrame(function(){portal.classList.add('go')});
     setTimeout(function(){location.href='/aka/'},1050);
@@ -420,13 +481,14 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
   var word='akaao',buf='';
   document.addEventListener('keydown',function(e){
     if(e.metaKey||e.ctrlKey||e.altKey||!e.key||e.key.length!==1)return;
+    if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
     buf=(buf+e.key.toLowerCase()).slice(-word.length);
     if(buf===word)open();
   });
   var taps=0,t0=0;
   document.getElementById('brand').addEventListener('click',function(){
     var now=Date.now();if(now-t0>2500)taps=0;t0=now;
-    if(++taps>=5){taps=0;open()} else if(taps===1){window.scrollTo({top:0,behavior:'smooth'})}
+    if(++taps>=5){taps=0;open()} else if(taps===1){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
   });
   window.addEventListener('pageshow',function(e){if(e.persisted){portal.classList.remove('go');portal.style.pointerEvents='none';opening=false}});
 })();
